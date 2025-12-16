@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low Tide</title>
+<link rel="stylesheet" href="styles.css">
+<script src="libs/supabase.js"></script> <!-- local copy -->
+<script src="client.js" defer></script>
+</head>
+<body>
+
+<!-- Name Modal -->
+<div id="nameModal" class="modal">
+  <div class="modal-content">
+    <h2>Enter your name</h2>
+    <input type="text" id="usernameInput" placeholder="Your name..." />
+    <button id="nameSubmit">Join</button>
+  </div>
+</div>
+
+<!-- Admin Modal -->
+<div id="adminModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h2>Admin Login</h2>
+    <input type="password" id="adminPassword" placeholder="Password..." />
+    <button id="adminSubmit">Enter</button>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div id="adminPanel" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h2>Admin Panel</h2>
+
+    <h3>Banned Words</h3>
+    <input type="text" id="newBannedWord" placeholder="New banned word"/>
+    <button id="addWordBtn">Add Word</button>
+    <input type="text" id="removeBannedWordInput" placeholder="Remove banned word"/>
+    <button id="removeWordBtn">Remove Word</button>
+
+    <h3>Kick User</h3>
+    <input type="text" id="kickUserName" placeholder="User name to kick"/>
+    <input type="number" id="kickDuration" placeholder="Minutes" min="1"/>
+    <input type="text" id="kickReason" placeholder="Reason"/>
+    <button id="kickUserBtn">Kick User</button>
+
+    <button onclick="document.getElementById('adminPanel').style.display='none'">Close</button>
+  </div>
+</div>
+
+<!-- Main App -->
+<div class="app" id="app" style="display:none;">
+  <header>
+    <h1>🌊 Low Tide</h1>
+    <button id="adminBtn">🛡️ Admin</button>
+  </header>
+
+  <main>
+    <!-- Chat -->
+    <section id="chatSection">
+      <h2>Chat</h2>
+      <div id="messages"></div>
+      <input type="text" id="chatInput" placeholder="Type a message..." />
+      <button id="sendMsg">Send</button>
+    </section>
+
+    <!-- Bottles -->
+    <section id="bottleSection">
+      <h2>Bottles</h2>
+      <div id="bottles"></div>
+      <input type="text" id="bottleInput" placeholder="Send a bottle..." />
+      <button id="sendBottle">Throw Bottle</button>
+    </section>
+
+    <!-- Polls -->
+    <section id="pollSection">
+      <h2>Polls</h2>
+      <div id="polls"></div>
+      <input type="text" id="pollQuestion" placeholder="Poll question..." />
+      <input type="text" id="pollOptions" placeholder="Options comma separated..." />
+      <button id="createPoll">Create Poll</button>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>
+<script src="libs/supabase.js"></script>
+<script src="client.js" defer></script>
